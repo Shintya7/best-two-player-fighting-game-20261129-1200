@@ -1,0 +1,101 @@
+// fighters.js — the four original fighters of Neon Dojo, Jakarta 2088.
+// Each fighter is a data record: look, reach, speed, and a move list.
+// No fighter here copies any existing commercial character.
+export const FIGHTERS = [
+  {
+    id: 'raka',
+    name: 'RAKA',
+    title: 'The Ember Fist',
+    color: '#ff5a2a',
+    dark: '#a12708',
+    accent: '#ffb347',
+    skin: '#c98a5a',
+    height: 118,   // silhouette height in px (tall, lean)
+    bulk: 1.0,
+    speed: 3.4,
+    jump: 13.5,
+    hp: 100,
+    gear: 'headband',   // headband tails flutter
+    stance: 'boxer',
+    desc: 'Balanced brawler. Ember Wave fireball keeps rivals honest.',
+    moves: {
+      jab:    { name: 'Ember Jab',    dmg: 5,  range: 62,  startup: 5,  active: 3, recovery: 9,  knock: 2,  stun: 10, meter: 6 },
+      kick:   { name: 'Rising Knee',  dmg: 8,  range: 78,  startup: 9,  active: 4, recovery: 14, knock: 4,  stun: 14, meter: 9 },
+      heavy:  { name: 'Meteor Fist',  dmg: 14, range: 92,  startup: 16, active: 5, recovery: 24, knock: 9,  stun: 22, meter: 14, launcher: true },
+      special:{ name: 'Ember Wave',   dmg: 12, range: 0,   startup: 14, active: 2, recovery: 26, knock: 6,  stun: 18, meter: -50, projectile: true, cooldown: 150 },
+    },
+  },
+  {
+    id: 'sinta',
+    name: 'SINTA',
+    title: 'Storm Dancer',
+    color: '#22d3ee',
+    dark: '#0a6d84',
+    accent: '#a5f3fc',
+    skin: '#8a5a3b',
+    height: 108,
+    bulk: 0.85,
+    speed: 4.4,
+    jump: 15,
+    hp: 92,
+    gear: 'ponytail',
+    stance: 'dancer',
+    desc: 'Fastest feet in the dojo. Storm Dash cuts through gaps.',
+    moves: {
+      jab:    { name: 'Needle Jab',   dmg: 4,  range: 58,  startup: 4,  active: 3, recovery: 7,  knock: 2,  stun: 9,  meter: 6 },
+      kick:   { name: 'Cyclone Kick', dmg: 7,  range: 84,  startup: 8,  active: 4, recovery: 12, knock: 4,  stun: 13, meter: 9 },
+      heavy:  { name: 'Tempest Heel', dmg: 12, range: 98,  startup: 14, active: 5, recovery: 21, knock: 8,  stun: 20, meter: 14, launcher: true },
+      special:{ name: 'Storm Dash',   dmg: 13, range: 0,   startup: 10, active: 10, recovery: 20, knock: 10, stun: 20, meter: -50, dash: true, cooldown: 140 },
+    },
+  },
+  {
+    id: 'bimo',
+    name: 'BIMO',
+    title: 'Iron Mountain',
+    color: '#84cc16',
+    dark: '#3f6212',
+    accent: '#d9f99d',
+    skin: '#a06a42',
+    height: 128,
+    bulk: 1.35,
+    speed: 2.6,
+    jump: 11,
+    hp: 118,
+    gear: 'shoulderpads',
+    stance: 'sumo',
+    desc: 'A walking wall. Quake Slam shakes the whole rooftop.',
+    moves: {
+      jab:    { name: 'Iron Palm',    dmg: 6,  range: 64,  startup: 7,  active: 3, recovery: 11, knock: 3,  stun: 11, meter: 6 },
+      kick:   { name: 'Boulder Kick', dmg: 10, range: 80,  startup: 11, active: 4, recovery: 16, knock: 5,  stun: 15, meter: 9 },
+      heavy:  { name: 'Mountain Drop',dmg: 17, range: 88,  startup: 19, active: 6, recovery: 28, knock: 11, stun: 26, meter: 14, launcher: true },
+      special:{ name: 'Quake Slam',   dmg: 15, range: 150, startup: 18, active: 4, recovery: 30, knock: 12, stun: 24, meter: -50, shockwave: true, cooldown: 170 },
+    },
+  },
+  {
+    id: 'dewi',
+    name: 'DEWI',
+    title: 'Moon Blade',
+    color: '#c084fc',
+    dark: '#6b21a8',
+    accent: '#e9d5ff',
+    skin: '#e8b98a',
+    height: 112,
+    bulk: 0.9,
+    speed: 3.8,
+    jump: 14,
+    hp: 96,
+    gear: 'moonhair',
+    stance: 'fencer',
+    desc: 'Long reach, cold precision. Crescent Arc flies far.',
+    moves: {
+      jab:    { name: 'Moon Flick',   dmg: 5,  range: 70,  startup: 6,  active: 3, recovery: 9,  knock: 2,  stun: 10, meter: 6 },
+      kick:   { name: 'Lunar Sweep', dmg: 8,  range: 90,  startup: 10, active: 4, recovery: 14, knock: 4,  stun: 14, meter: 9 },
+      heavy:  { name: 'Eclipse Cut', dmg: 13, range: 108, startup: 15, active: 5, recovery: 23, knock: 9,  stun: 21, meter: 14, launcher: true },
+      special:{ name: 'Crescent Arc', dmg: 11, range: 0,   startup: 13, active: 2, recovery: 24, knock: 6,  stun: 17, meter: -50, projectile: true, cooldown: 150 },
+    },
+  },
+];
+
+export function fighterById(id) {
+  return FIGHTERS.find((f) => f.id === id) || FIGHTERS[0];
+}
